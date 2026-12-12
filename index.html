@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arya Jangity, robotics engineer</title>
+<title>Arya Jangity, robotics and autonomy</title>
 <meta name="claude:search" content="Personal portfolio website for a robotics engineering student, with an animated particle filter localizing a walker on a floor plan, project case studies on indoor navigation and computer vision, and resume links. Grey-beige and navy design.">
-<meta name="description" content="Robotics Engineering student at UC Santa Cruz building localization and perception for assistive technology.">
-<meta property="og:title" content="Arya Jangity, robotics engineer">
-<meta property="og:description" content="Robotics Engineering student at UC Santa Cruz building localization and perception for assistive technology.">
+<meta name="description" content="Arya Jangity, Robotics Engineering student at UC Santa Cruz focused on autonomy: localization, perception, and state estimation.">
+<meta property="og:title" content="Arya Jangity, robotics and autonomy">
+<meta property="og:description" content="Arya Jangity, Robotics Engineering student at UC Santa Cruz focused on autonomy: localization, perception, and state estimation.">
 <meta name="theme-color" content="#e7e4dd">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2314284b' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2314284b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,13 +36,19 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1 aria-label="I build localization and perception for assistive technology.">
-        <span class="line"><span>I build</span></span>
-        <span class="line"><span>localization and</span></span>
-        <span class="line"><span>perception for</span></span>
-        <span class="line"><span>assistive tech.</span></span>
+      <div class="id">
+        <picture><source srcset="assets/img/arya.webp" type="image/webp"><img class="headshot" src="assets/img/arya.jpg" width="320" height="320" alt="Portrait of Arya Jangity"></picture>
+        <div>
+          <p class="id-name">Arya Jangity</p>
+          <p class="id-sub">Robotics Engineering, UC Santa Cruz<br>Class of 2028</p>
+        </div>
+      </div>
+      <h1 aria-label="I build robots that know where they are.">
+        <span class="line"><span>I build robots</span></span>
+        <span class="line"><span>that know</span></span>
+        <span class="line"><span>where they are.</span></span>
       </h1>
-      <p class="lede">Robotics Engineering at <strong>UC Santa Cruz</strong>, researcher in Prof. Roberto Manduchi's <strong>Computer Vision Lab</strong>, and founder of <strong>BananaBots</strong>.</p>
+      <p class="lede">I'm most excited about <strong>autonomy</strong>: localization, perception, and state estimation. Right now I apply it to helping blind people navigate, in Prof. Roberto Manduchi's Computer Vision Lab. Next, I want it on robots and vehicles.</p>
       <div class="btn-row">
         <a class="btn solid" href="resume.html">Resume</a>
         <a class="btn" href="https://github.com/ajangity">GitHub</a>
@@ -59,9 +65,50 @@
     <span>Mode <b data-hud="mode">scripted walk</b></span>
     <button class="pf-reset" type="button">Scatter particles</button>
   </div>
-  <figcaption>A 500-particle filter localizing a walker on a floor plan, the same method my wayfinding app runs on an iPhone.
-    The particles start scattered across the building, and the ones that walk through walls die off. Move your cursor over the plan to walk yourself.</figcaption>
+  <figcaption>Monte Carlo localization, the way many mobile robots find themselves on a map, running live. 500 particles start scattered across the building, and the ones that walk through walls die off. My wayfinding app runs this same filter on an iPhone. Move your cursor over the plan to walk.</figcaption>
 </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>The autonomy stack I'm building toward</h2></div>
+    <p class="stack-intro">Every autonomous robot answers the same four questions. Here's where my work fits, and what I'm learning next.</p>
+    <ol class="stack" aria-label="Perceive, localize, plan, act">
+      <li class="stage">
+        <h3>Perceive</h3>
+        <p class="stage-q">What's around me?</p>
+        <p class="stage-k">Built</p>
+        <p>Tracked a moving, hand-covered map through 487K video frames with homographies, ICP, and RANSAC. Used ARKit plane detection to find walls.</p>
+        <p class="stage-k">Learning</p>
+        <p>Deep learning for perception with PyTorch.</p>
+      </li>
+      <li class="stage">
+        <h3>Localize</h3>
+        <p class="stage-q">Where am I?</p>
+        <p class="stage-k">Built</p>
+        <p>A 500-particle map-constrained filter and on-device neural inertial odometry on iPhone, with ARKit visual-inertial failover and global localization from walls.</p>
+        <p class="stage-k">Learning</p>
+        <p>Kalman filters and the EKF.</p>
+      </li>
+      <li class="stage">
+        <h3>Plan</h3>
+        <p class="stage-q">How do I get there?</p>
+        <p class="stage-k">Built</p>
+        <p>Shortest-path routing over floor-plan graphs, with the live position snapped onto the route.</p>
+        <p class="stage-k">Learning</p>
+        <p>Search and planning, self-studying UCSC's Artificial Intelligence course (CSE 140).</p>
+      </li>
+      <li class="stage">
+        <h3>Act</h3>
+        <p class="stage-q">How do I move?</p>
+        <p class="stage-k">Built</p>
+        <p>Intake and indexer mechanisms for a FIRST robot that qualified for the 2024 World Championship.</p>
+        <p class="stage-k">Next</p>
+        <p>Robot Kinematics and Dynamics, and Mechatronics, in Spring 2027.</p>
+      </li>
+    </ol>
+    <p class="stack-tools">Also building fluency in <strong>C++</strong>, <strong>ROS 2</strong>, and <strong>Linux</strong>, the everyday tools of robotics software.</p>
   </div>
 </section>
 
@@ -119,9 +166,9 @@
 <section class="section">
   <div class="wrap">
     <div class="band">
-      <h2>Looking for Summer 2027 internships.</h2>
+      <h2>Looking for Summer 2027 internships in autonomy and robotics.</h2>
       <div>
-        <p>Autonomy, perception, computer vision, embedded systems, and robotics software. I'm happiest on teams that put real hardware in front of real users.</p>
+        <p>Autonomy, localization, perception, robotics software, and embedded systems. I'm happiest on teams that put real robots in the real world.</p>
         <div class="btn-row"><a class="btn" href="mailto:aryajangity@gmail.com">Email me</a><a class="btn" href="resume.html">Pick a resume</a></div>
       </div>
     </div>
