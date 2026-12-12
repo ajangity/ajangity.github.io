@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tactile map interaction analysis, Arya Jangity</title>
+<meta name="claude:search" content="Personal portfolio website for a robotics engineering student, with an animated particle filter localizing a walker on a floor plan, project case studies on indoor navigation and computer vision, and resume links. Grey-beige and navy design.">
+<meta name="description" content="A computer vision pipeline for tactile map user studies.">
+<meta property="og:title" content="Tactile map interaction analysis, Arya Jangity">
+<meta property="og:description" content="A computer vision pipeline for tactile map user studies.">
+<meta name="theme-color" content="#e7e4dd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2314284b' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2314284b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/tactile.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Arya Jangity</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">Resume</a>
+      <a class="nav-cta hide-sm" href="mailto:aryajangity@gmail.com">Email me</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../work.html">All work</a>
+    <h1 class="vt-tactile">Tactile map interaction analysis</h1>
+    <p class="lede">A computer vision pipeline that turned a tactile map user study's video into per-room and per-symbol touch data, replacing frame-by-frame manual coding.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Sole developer</dd></div><div><dt>Where</dt><dd>UCSC Computer Vision Lab</dd></div><div><dt>Stack</dt><dd>Python, OpenCV, NumPy, MediaPipe</dd></div><div><dt>When</dt><dd>Aug 2026 to now</dd></div></dl>
+    <div class="metrics"><div class="metric"><div class="num">178</div><div class="what">videos processed, 487K frames</div></div><div class="metric"><div class="num">72 / 75</div><div class="what">benchmark frames correct, up from 47</div></div><div class="metric"><div class="num">~3 px</div><div class="what">median corner error</div></div><div class="metric"><div class="num">89.9%</div><div class="what">runs passing automatic QC</div></div></div>
+    <div class="case-media"><div class="pf-stage" data-tactile style="aspect-ratio:16/8;cursor:default"><canvas role="img" aria-label="Animated map sheet sliding under a hand while a tracked outline follows it and the fingertip path appears in map coordinates"></canvas></div>
+<figcaption>Re-created illustration: the tracked crop follows the sheet as it moves, and the fingertip is projected into map coordinates (right).</figcaption></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="case-body">
+    <aside class="toc" aria-label="On this page">
+      <ol><li><a href="#problem">The problem</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#scoring">Scoring a candidate pose</a></li><li><a href="#tracking">Tracking every frame</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#map">Understanding the map</a></li><li><a href="#fingers">Fingers and timing</a></li><li><a href="#tooling">Tooling</a></li><li><a href="#limits">Limitations and next steps</a></li></ol>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </aside>
+    <article class="prose">
+<h2 id="problem">The problem</h2>
+
+<p>Tactile maps are raised-line floor plans that blind and low-vision people read by touch. Designing good tactile symbols takes user studies: a participant explores a printed map while a camera records from above, and researchers want to know which rooms and symbols they touched, for how long, in what order, and with which hand.</p>
+<p>Coding that by hand means scrubbing every video with a stopwatch. This study had 20 participants, 178 videos, and about 4.5 hours of footage. I built a pipeline that does it automatically, with no per-participant or per-map tuning.</p>
+<h2 id="pipeline">Pipeline</h2>
+
+<div class="diagram wide"><svg viewBox="0 0 910 180" role="img" aria-label="Pipeline: understand map, track the sheet, track fingers, time visits, export"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14284b"/></marker></defs><rect x="10" y="40" width="156" height="70" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="88.0" y="67.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Understand map</text><text x="88.0" y="87.0" text-anchor="middle" font-size="12.5" fill="#535b6b">rooms + symbols, once</text><rect x="192" y="40" width="156" height="70" rx="12" fill="#14284b" stroke="#14284b" stroke-width="1.5"/><text x="270.0" y="67.0" text-anchor="middle" font-size="15" font-weight="700" fill="#e7e4dd">Track the sheet</text><text x="270.0" y="87.0" text-anchor="middle" font-size="12.5" fill="rgba(231,228,221,.75)">homography per frame</text><rect x="374" y="40" width="156" height="70" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="452.0" y="67.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Track fingers</text><text x="452.0" y="87.0" text-anchor="middle" font-size="12.5" fill="#535b6b">MediaPipe, 2 hands</text><rect x="556" y="40" width="156" height="70" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="634.0" y="67.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Time visits</text><text x="634.0" y="87.0" text-anchor="middle" font-size="12.5" fill="#535b6b">rooms, symbols, hands</text><rect x="738" y="40" width="156" height="70" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="816.0" y="67.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Export</text><text x="816.0" y="87.0" text-anchor="middle" font-size="12.5" fill="#535b6b">CSV, JSON, Sheets</text><path d="M166,75.0 L188,75.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M348,75.0 L370,75.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M530,75.0 L552,75.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M712,75.0 L734,75.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M192,136 H712" stroke="#535b6b" stroke-width="1.2" fill="none"/><text x="452.0" y="158" text-anchor="middle" font-size="13" fill="#535b6b">runs every frame</text><text x="88.0" y="158" text-anchor="middle" font-size="13" fill="#535b6b">floor plan PNG + legend</text></svg></div>
+<p>Given a session video and the floor plan PNG that was printed for it, the pipeline finds the map in every frame, tracks each index fingertip, projects it into the map's own pixel coordinates, and times every visit to each room and symbol.</p>
+<h2 id="scoring">Scoring a candidate pose</h2>
+
+<p>Most of the difficulty is finding the paper reliably: it starts face-down, slides and rotates under hands, sits next to a decoy sheet, and many maps have evenly sized rooms, so a crop shifted by one room still lines up most walls.</p>
+<p>The core idea is an alignment score. Ink traced from the frame is warped into the map through the candidate homography and compared class by class (walls, symbols, dots) using a precision-weighted F-score. A hand hides ink, which costs recall but not precision, so occlusion is penalized gently and misalignment hard.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Candidate crop</th><th>Score</th></tr></thead>
+<tbody><tr class="best"><td>Correct orientation</td><td>0.98 to 0.99</td></tr><tr><td>Same map rotated 180°</td><td>about 0.40</td></tr><tr><td>Rotated 90° or 270°</td><td>0.10 to 0.14</td></tr><tr><td>The decoy sheet</td><td>0.03 to 0.04</td></tr></tbody>
+</table></div>
+<h2 id="tracking">Tracking every frame</h2>
+
+<ul>
+<li>A per-video paper-color model in LAB space separates paper from skin and sleeves, and masks hands out before anything is fit.</li>
+<li>The main tracker refines last frame's homography with ICP against the printed lines and re-fits it with RANSAC over five shrinking pairing radii. It carries 83.8% of all frames.</li>
+<li>When that fails, the tracker falls back in order to a paper-edge fit, an FFT shift search, SIFT/ORB feature matching with MAGSAC, and pyramidal Lucas-Kanade optical flow.</li>
+<li>Once found, the map is never dropped: every frame has a confirmed or held crop, and touching is decided by the fingertips alone.</li>
+</ul>
+<h2 id="benchmark">Benchmark</h2>
+
+<p>I built a fixed benchmark of 80 labeled frames from 10 random videos and used it as a regression gate, so a fix for one participant couldn't quietly break another.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Version</th><th>Correct</th><th>Missed</th><th>Frames tracked</th><th>Worst gap</th></tr></thead>
+<tbody>
+<tr><td>Baseline</td><td>47 / 75</td><td>28</td><td>56.6%</td><td>22.5 s</td></tr>
+<tr><td>v5: paper model, texture-aware scoring</td><td>66 / 75</td><td>8</td><td>77.4%</td><td>12.9 s</td></tr>
+<tr class="best"><td>v6: outline-check bypass, re-search</td><td>72 / 75</td><td>2</td><td>87.0%</td><td>12.8 s</td></tr>
+<tr><td>v7: map partly off-frame (current)</td><td>72 / 75</td><td>2</td><td>86.8%</td><td>12.8 s</td></tr>
+</tbody></table></div>
+<p>Median corner error on exactly labeled frames is about 3 px. On the full study, 160 of 178 runs (89.9%) passed automatic quality checks, and the median time to first find the map was 1.8 seconds.</p>
+<h2 id="map">Understanding the map</h2>
+
+<ul>
+<li>Rooms are found by sealing doorway gaps, seeding each enclosed region, and growing it back to the real walls with a distance transform. The sealing width is chosen per map for a stable room count.</li>
+<li>Symbols are thinned to one-pixel center lines (Zhang-Suen) and matched against templates cut automatically from the legend pages, using rotation-aware chamfer distance.</li>
+<li>Across 30 floor plans: 328 rooms and 527 symbols found, 93.4% matched to a legend entry, and the map's target symbol found 3 of 3 times on 25 of 30 maps.</li>
+</ul>
+<h2 id="fingers">Fingers and timing</h2>
+
+<ul>
+<li>MediaPipe hand landmarks run on an upscaled crop around the paper. Each index fingertip is projected through that frame's homography into map pixels.</li>
+<li>Hand identity is kept by matching wrists jointly across frames, with a fading, confidence-weighted memory of handedness so one bad frame can't swap labels.</li>
+<li>A visit starts on first contact and ends after 0.4 s without one, which bridges brief detection dropouts. Contacts under 1 s count as brushes. Every timer also runs per hand.</li>
+</ul>
+<h2 id="tooling">Tooling</h2>
+
+<ul>
+<li>A batch runner processes every session in its own process, so one crash can't stop the batch, then flags runs that need a human check.</li>
+<li>A corner editor lets a researcher fix a flagged run by dragging four corners; the next run starts from them.</li>
+<li>Results export as plain CSV and JSON, and a Google Apps Script add-on imports each run into Sheets as native tables.</li>
+</ul>
+<h2 id="limits">Limitations and next steps</h2>
+
+<ul>
+<li>4 runs never found the map; two use corridor-pattern maps where the only print besides walls is a texture the camera blurs.</li>
+<li>Processing runs at roughly 3 to 6 frames per second including MediaPipe. Batching MediaPipe and moving tracking to a compiled core would speed it up.</li>
+<li>The flagged runs still need a full manual review.</li>
+</ul>
+<p class="note">The animation above is a re-creation. No participant footage is shown on this site.</p>
+
+      <a class="next-case" href="bananabots.html"><span>Next project</span><strong>BananaBots</strong></a>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-big" href="mailto:aryajangity@gmail.com">aryajangity@gmail.com</a>
+      <div class="foot-links">
+        <a href="https://github.com/ajangity">GitHub</a>
+        <a href="https://www.linkedin.com/in/aryajangity">LinkedIn</a>
+        <a href="../resume.html">Resume</a>
+      </div>
+    </div>
+    <p class="foot-small">Built by hand with HTML, CSS, and canvas. The particle filter on the home page runs live in your browser.</p>
+  </div>
+</footer>
+</body>
+</html>

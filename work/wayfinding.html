@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indoor wayfinding for blind users, Arya Jangity</title>
+<meta name="claude:search" content="Personal portfolio website for a robotics engineering student, with an animated particle filter localizing a walker on a floor plan, project case studies on indoor navigation and computer vision, and resume links. Grey-beige and navy design.">
+<meta name="description" content="iPhone indoor localization with neural inertial odometry and a particle filter.">
+<meta property="og:title" content="Indoor wayfinding for blind users, Arya Jangity">
+<meta property="og:description" content="iPhone indoor localization with neural inertial odometry and a particle filter.">
+<meta name="theme-color" content="#e7e4dd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2314284b' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2314284b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/pf.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Arya Jangity</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work.html" aria-current="page">Work</a>
+      <a href="../about.html">About</a>
+      <a href="../resume.html">Resume</a>
+      <a class="nav-cta hide-sm" href="mailto:aryajangity@gmail.com">Email me</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="case-hero">
+  <div class="wrap">
+    <a class="crumb" href="../work.html">All work</a>
+    <h1 class="vt-wayfinding">Indoor wayfinding for blind users</h1>
+    <p class="lede">An iPhone app that gets blind users to a specific room using only the phone's sensors and the building's floor plan. No beacons, no Wi-Fi infrastructure.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>iOS and localization developer</dd></div><div><dt>Where</dt><dd>UCSC Computer Vision Lab</dd></div><div><dt>Stack</dt><dd>Swift, SwiftUI, CoreML, ARKit, Core Motion</dd></div><div><dt>When</dt><dd>Jan 2026 to now</dd></div></dl>
+    <div class="metrics"><div class="metric"><div class="num">500</div><div class="what">particles in a map-constrained filter</div></div><div class="metric"><div class="num">200 Hz</div><div class="what">IMU input to on-device neural odometry</div></div><div class="metric"><div class="num">5</div><div class="what">odometry modes, including ARKit failover</div></div><div class="metric"><div class="num">28</div><div class="what">XCTest unit tests</div></div></div>
+    <div class="case-media"><figure class="pf-figure">
+  <div class="pf-stage" data-pf>
+    <canvas role="img" aria-label="Animated floor plan with a cloud of particles converging on a moving walker"></canvas>
+  </div>
+  <div class="pf-hud" data-pf-hud>
+    <span>Alive <b data-hud="alive">500</b></span>
+    <span>Spread <b data-hud="spread">searching</b></span>
+    <span>Mode <b data-hud="mode">scripted walk</b></span>
+    <button class="pf-reset" type="button">Scatter particles</button>
+  </div>
+  
+</figure>
+<!-- Add your demo video here when it's recorded:
+<video src="../assets/video/wayfinding.mp4" autoplay muted loop playsinline controls></video> -->
+<figcaption>Simplified, live version of the app's localization loop. A screen recording of the app on a real walk goes here once recorded.</figcaption></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="case-body">
+    <aside class="toc" aria-label="On this page">
+      <ol><li><a href="#problem">The problem</a></li><li><a href="#system">How it works</a></li><li><a href="#odometry">Neural odometry on the phone</a></li><li><a href="#filter">The particle filter</a></li><li><a href="#failover">ARKit failover</a></li><li><a href="#start">Starting without a known position</a></li><li><a href="#routing">Routing and guidance</a></li><li><a href="#testing">Testing and replay</a></li><li><a href="#next">What's next</a></li></ol>
+      <div class="progress" aria-hidden="true"><span></span></div>
+    </aside>
+    <article class="prose">
+<h2 id="problem">The problem</h2>
+
+<p>GPS stops working the moment you walk indoors. Commercial indoor positioning usually needs beacons or Wi-Fi fingerprinting installed in every building, which most buildings will never have. For a blind traveler, that means the last 50 meters, finding a specific room, is still the hardest part.</p>
+<p>The goal of this project is room-level guidance with nothing but an iPhone and the building's floor plan: no installed infrastructure, no camera required in the pocket, and an interface that works fully with VoiceOver.</p>
+<h2 id="system">How it works</h2>
+
+<p>The phone's IMU drives a neural inertial odometry model. Its velocity estimates move a cloud of position hypotheses across a rasterized floor plan, and walls prune the impossible ones. ARKit is used when it's reliable, and for calibration.</p>
+<div class="diagram wide"><svg viewBox="0 0 920 300" role="img" aria-label="System diagram: IMU to RoNIN to odometry to particle filter to pose and router, with ARKit, floor plan and PALMS inputs"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14284b"/></marker></defs><rect x="10" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="90.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Phone IMU</text><text x="90.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">accel + gyro, 200 Hz</text><rect x="195" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="275.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">RoNIN (CoreML)</text><text x="275.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">velocity at 25 Hz</text><rect x="380" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="460.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Odometry</text><text x="460.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">map-aligned heading</text><rect x="565" y="30" width="160" height="64" rx="12" fill="#14284b" stroke="#14284b" stroke-width="1.5"/><text x="645.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#e7e4dd">Particle filter</text><text x="645.0" y="74.0" text-anchor="middle" font-size="12.5" fill="rgba(231,228,221,.75)">500 particles</text><rect x="750" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="830.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Pose estimate</text><text x="830.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">mean-shift cluster</text><path d="M170,62.0 L191,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M355,62.0 L376,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M540,62.0 L561,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M725,62.0 L746,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><rect x="195" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="275.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">ARKit VIO</text><text x="275.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">calibration + failover</text><rect x="380" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="460.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Floor plan</text><text x="460.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">0.5 m occupancy grid</text><rect x="565" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="645.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">PALMS</text><text x="645.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">plane heatmaps, init</text><rect x="750" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="830.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Router</text><text x="830.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">graph shortest path</text><path d="M275.0,200 L275.0,160 L420,160 L420,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M480.0,200 L480.0,145 L595,145 L595,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M665.0,200 L665.0,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M830.0,94 L830.0,196" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><text x="830.0" y="294" text-anchor="middle" font-size="13" fill="#535b6b">turn-by-turn guidance</text></svg></div>
+<h2 id="odometry">Neural odometry on the phone</h2>
+
+<p>RoNIN is a neural network that estimates walking velocity from raw inertial data. The app runs it on-device through CoreML:</p>
+<ul>
+<li>Accelerometer and gyroscope samples arrive at 200 Hz and are rotated into a gravity-aligned world frame using the device attitude.</li>
+<li>A sliding 1-second window (200 samples by 6 channels) is fed to the model every 8 samples, giving velocity at 25 Hz.</li>
+<li>An LSTM step detector runs alongside it and gates updates so the filter only moves when the user is actually walking.</li>
+<li>The first few steps align the odometry frame to the map frame, and a short calibration walk scales stride length and RoNIN's output against ARKit's measured displacement.</li>
+</ul>
+<h2 id="filter">The particle filter</h2>
+
+<p>Inertial odometry drifts. The floor plan is what keeps it honest:</p>
+<ul>
+<li>The floor plan is rasterized into a 0.5 m occupancy grid using Bresenham's line algorithm.</li>
+<li>Each of 500 particles carries its own heading drift and stride length, so the filter estimates the user's bias instead of assuming it.</li>
+<li>Any particle whose motion crosses a wall gets zero weight. Survivors are resampled with low-variance resampling.</li>
+<li>Mean-shift clustering picks the dominant cluster as the position estimate, which avoids averaging two clusters into the middle of a wall.</li>
+</ul>
+<p>The animation on the home page is a simplified version of exactly this loop, running in your browser.</p>
+<h2 id="failover">ARKit failover</h2>
+
+<p>ARKit's visual-inertial tracking is very accurate when the camera can see, and useless when it can't (a phone in a pocket, a dark hallway, a blank wall). The hybrid mode handles that with a small state machine:</p>
+<ul>
+<li>While ARKit is stable, its pose drives the filter.</li>
+<li>After 3 consecutive unstable steps, the app falls back to RoNIN dead reckoning.</li>
+<li>When ARKit recovers, the session restarts and its heading is re-aligned to the RoNIN track before it takes over again.</li>
+</ul>
+<h2 id="start">Starting without a known position</h2>
+
+<p>Asking a blind user to mark where they're standing on a map doesn't work. With PALMS, the app instead uses vertical planes (walls) detected by ARKit during a short scan, builds free-space kernels from them, and convolves those over the floor plan in 4 rotations. The resulting heatmaps seed the particle filter, so it can localize from scratch.</p>
+<h2 id="routing">Routing and guidance</h2>
+
+<p>Floor plans load from the campus map server as JSON (building list, then floor plan per building) and become a node-and-edge graph. GameplayKit computes the shortest path, and the live estimate is projected onto the route so guidance always refers to the next segment. Start and destination are picked from a VoiceOver-compatible list.</p>
+<h2 id="testing">Testing and replay</h2>
+
+<ul>
+<li>Every session can be recorded to JSON (RoNIN and ARKit tracks, time intervals, detected planes) and replayed through the filter offline, so a bug seen in a hallway can be reproduced at a desk.</li>
+<li>28 XCTest unit tests cover RoNIN inference, step counting, data collection, and the odometry processor.</li>
+<li>Debug views draw the particles, PALMS heatmaps, detected planes, and the planned route on the map.</li>
+</ul>
+<h2 id="next">What's next</h2>
+
+<ul>
+<li>Filter the destination list to entrance nodes (doors, elevators, stairs) and store entrance angles for better handoff into rooms.</li>
+<li>Run accuracy studies with ground-truth walks in each building and publish error statistics here.</li>
+<li>Field tests with blind participants, and audio guidance tuned from their feedback.</li>
+</ul>
+<p class="note">This is a team project in Prof. Manduchi's lab. The app is a rewrite and extension of Peng Ren's original pf_ios_demo, and lab collaborators contributed modules including PALMS and navigation.</p>
+
+      <a class="next-case" href="tactile-maps.html"><span>Next project</span><strong>Tactile map interaction analysis</strong></a>
+    </article>
+  </div>
+</div>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-big" href="mailto:aryajangity@gmail.com">aryajangity@gmail.com</a>
+      <div class="foot-links">
+        <a href="https://github.com/ajangity">GitHub</a>
+        <a href="https://www.linkedin.com/in/aryajangity">LinkedIn</a>
+        <a href="../resume.html">Resume</a>
+      </div>
+    </div>
+    <p class="foot-small">Built by hand with HTML, CSS, and canvas. The particle filter on the home page runs live in your browser.</p>
+  </div>
+</footer>
+</body>
+</html>

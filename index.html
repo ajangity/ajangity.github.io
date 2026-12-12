@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arya Jangity, robotics engineer</title>
+<meta name="claude:search" content="Personal portfolio website for a robotics engineering student, with an animated particle filter localizing a walker on a floor plan, project case studies on indoor navigation and computer vision, and resume links. Grey-beige and navy design.">
+<meta name="description" content="Robotics Engineering student at UC Santa Cruz building localization and perception for assistive technology.">
+<meta property="og:title" content="Arya Jangity, robotics engineer">
+<meta property="og:description" content="Robotics Engineering student at UC Santa Cruz building localization and perception for assistive technology.">
+<meta name="theme-color" content="#e7e4dd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2314284b' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2314284b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/pf.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Arya Jangity</a>
+    <nav class="nav" aria-label="Main">
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="resume.html">Resume</a>
+      <a class="nav-cta hide-sm" href="mailto:aryajangity@gmail.com">Email me</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 aria-label="I build localization and perception for assistive technology.">
+        <span class="line"><span>I build</span></span>
+        <span class="line"><span>localization and</span></span>
+        <span class="line"><span>perception for</span></span>
+        <span class="line"><span>assistive tech.</span></span>
+      </h1>
+      <p class="lede">Robotics Engineering at <strong>UC Santa Cruz</strong>, researcher in Prof. Roberto Manduchi's <strong>Computer Vision Lab</strong>, and founder of <strong>BananaBots</strong>.</p>
+      <div class="btn-row">
+        <a class="btn solid" href="resume.html">Resume</a>
+        <a class="btn" href="https://github.com/ajangity">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/aryajangity">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="pf-figure">
+  <div class="pf-stage" data-pf>
+    <canvas role="img" aria-label="Animated floor plan with a cloud of particles converging on a moving walker"></canvas>
+  </div>
+  <div class="pf-hud" data-pf-hud>
+    <span>Alive <b data-hud="alive">500</b></span>
+    <span>Spread <b data-hud="spread">searching</b></span>
+    <span>Mode <b data-hud="mode">scripted walk</b></span>
+    <button class="pf-reset" type="button">Scatter particles</button>
+  </div>
+  <figcaption>A 500-particle filter localizing a walker on a floor plan, the same method my wayfinding app runs on an iPhone.
+    The particles start scattered across the building, and the ones that walk through walls die off. Move your cursor over the plan to walk yourself.</figcaption>
+</figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Selected work</h2><a href="work.html">Filter by area</a></div>
+    <ul class="work-list"><li class="work-item">
+  <a class="work-link" href="work/wayfinding.html">
+    <span><span class="work-title vt-wayfinding">Indoor wayfinding for blind users</span><span class="work-tags"><span class="tag">Swift</span><span class="tag">CoreML</span><span class="tag">ARKit</span><span class="tag">Particle filter</span></span></span>
+    <span class="work-sum">An iPhone app that localizes and routes blind users indoors using only the phone's sensors and a floor plan.</span>
+    <span class="work-meta">2026</span>
+  </a>
+</li><li class="work-item">
+  <a class="work-link" href="work/tactile-maps.html">
+    <span><span class="work-title vt-tactile">Tactile map interaction analysis</span><span class="work-tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">MediaPipe</span></span></span>
+    <span class="work-sum">A computer vision pipeline that turned 4.5 hours of study video into per-room touch data, with no manual coding.</span>
+    <span class="work-meta">2026</span>
+  </a>
+</li><li class="work-item">
+  <a class="work-link" href="work/bananabots.html">
+    <span><span class="work-title vt-bananabots">BananaBots</span><span class="work-tags"><span class="tag">Leadership</span><span class="tag">Assistive tech</span></span></span>
+    <span class="work-sum">The assistive-technology team I founded: about 20 students across 7 projects with labs, nonprofits, and schools.</span>
+    <span class="work-meta">2025 to now</span>
+  </a>
+</li><li class="work-item">
+  <a class="work-link" href="work/cv-glasses.html">
+    <span><span class="work-title vt-glasses">Computer vision glasses</span><span class="work-tags"><span class="tag">ESP32-S3</span><span class="tag">Fusion 360</span><span class="tag">3D printing</span></span></span>
+    <span class="work-sum">Dual-camera glasses built on two ESP32-S3 boards in a 3D-printed frame, for identifying objects and obstacles.</span>
+    <span class="work-meta">2026</span>
+  </a>
+</li><li class="work-item">
+  <a class="work-link" href="work/first-robotics.html">
+    <span><span class="work-title vt-first">FIRST Robotics Team 670</span><span class="work-tags"><span class="tag">CAD</span><span class="tag">Fabrication</span><span class="tag">Mechanisms</span></span></span>
+    <span class="work-sum">Intake and indexer mechanisms for a robot that qualified for the 2024 World Championship.</span>
+    <span class="work-meta">2021 to 2025</span>
+  </a>
+</li></ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Experience</h2></div>
+    <ol class="timeline">
+      <li class="now"><div><h3>Undergraduate researcher</h3><span class="org">UCSC Computer Vision Lab, with Prof. Roberto Manduchi</span></div><span class="when">Jan 2026 to now</span>
+        <p>Indoor localization and navigation for blind users on iPhone, and computer vision tooling for tactile map user studies.</p></li>
+      <li class="now"><div><h3>Founder and president</h3><span class="org">BananaBots, UC Santa Cruz</span></div><span class="when">Nov 2025 to now</span>
+        <p>Started and run a team of about 20 undergraduates building assistive technology with UCSC labs, nonprofits, local education departments, and startups.</p></li>
+      <li><div><h3>Mechanical executive lead</h3><span class="org">FIRST Robotics Team 670</span></div><span class="when">Aug 2021 to May 2025</span>
+        <p>Led a 30+ member team through 6 regionals, 1 regional win, and qualification for the 2024 World Championship.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <h2>Looking for Summer 2027 internships.</h2>
+      <div>
+        <p>Autonomy, perception, computer vision, embedded systems, and robotics software. I'm happiest on teams that put real hardware in front of real users.</p>
+        <div class="btn-row"><a class="btn" href="mailto:aryajangity@gmail.com">Email me</a><a class="btn" href="resume.html">Pick a resume</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-big" href="mailto:aryajangity@gmail.com">aryajangity@gmail.com</a>
+      <div class="foot-links">
+        <a href="https://github.com/ajangity">GitHub</a>
+        <a href="https://www.linkedin.com/in/aryajangity">LinkedIn</a>
+        <a href="resume.html">Resume</a>
+      </div>
+    </div>
+    <p class="foot-small">Built by hand with HTML, CSS, and canvas. The particle filter on the home page runs live in your browser.</p>
+  </div>
+</footer>
+</body>
+</html>
