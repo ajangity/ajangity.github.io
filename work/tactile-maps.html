@@ -91,7 +91,7 @@
 <li><strong>It learns each video instead of tuning by hand.</strong> Lighting, skin tone, sleeves, and camera angle change between sessions. The paper's color, the rooms, and the symbols are all learned from each video and each PNG, so nothing needs per-map or per-participant tuning.</li>
 <li><strong>Fallbacks cover the hard minority.</strong> Each backup handles a specific failure, such as a slipped crop, a covered edge, or a fast slide, and a crop is never dropped once found.</li>
 <li><strong>A fresh homography every frame.</strong> Fingertips are projected through that frame's homography, so tracking error never accumulates.</li>
-<li><strong>Every change is tested.</strong> A fixed set of 80 labeled frames gates every tracker change, so a fix for one participant can't quietly break another.</li>
+<li><strong>Every change is tested.</strong> A fixed benchmark of 80 labeled frames (75 with the map in view, 5 without it to catch false detections) gates every tracker change. It's a small sample, so I treat it as a regression check, not a final accuracy figure, so a fix for one participant can't quietly break another.</li>
 </ul>
 <div class="table-scroll"><table>
 <thead><tr><th>Version</th><th>Correct</th><th>Missed</th><th>Frames tracked</th></tr></thead>
