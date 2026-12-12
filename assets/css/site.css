@@ -529,18 +529,25 @@ tr.best td { font-weight: 700; }
 .pcard:hover .pcard-anim .pf-stage { transform: scale(1.015); }
 @media (max-width: 900px) { .pcard { grid-template-columns: 1fr; } .pcard-anim { order: -1; } }
 
-/* ---------- identity row (home) ---------- */
-.id { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.75rem; }
-.headshot {
-  width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none;
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--navy);
+/* ---------- identity block (home) ---------- */
+.id {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: fit-content; margin: 0 0 2.25rem;
 }
-.id-name { margin: 0; font-size: var(--s2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-.id-sub { margin: 0.3rem 0 0; color: var(--slate); font-size: var(--s-1); line-height: 1.4; }
-.js .hero .id { opacity: 0; transform: translateY(8px); }
-.loaded .hero .id { opacity: 1; transform: none; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.headshot-wrap { display: block; border-radius: 50%; padding: 6px; background: var(--paper);
+  box-shadow: 0 0 0 3px var(--navy), 0 18px 40px -18px rgba(12, 26, 51, 0.6); }
+.headshot {
+  display: block; width: clamp(150px, 15vw, 190px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+}
+.id-name {
+  margin: 1.1rem 0 0; font-size: clamp(2.2rem, 3.6vw, 3rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+}
+.id-major { margin: 0.55rem 0 0; font-size: var(--s1); font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+.id-school { margin: 0.2rem 0 0; font-size: var(--s0); font-weight: 500; color: var(--slate); }
+.js .hero .id { opacity: 0; transform: translateY(10px) scale(0.98); }
+.loaded .hero .id { opacity: 1; transform: none; transition: opacity 0.8s var(--ease), transform 0.9s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .js .hero .id { opacity: 1; transform: none; } }
-@media (max-width: 600px) { .headshot { width: 72px; height: 72px; } }
+@media (max-width: 960px) { .id { margin-left: auto; margin-right: auto; } }
 
 /* ---------- autonomy stack ---------- */
 .stack-intro { color: var(--slate); max-width: 60ch; margin: -1rem 0 2rem; font-size: var(--s1); line-height: 1.45; }
