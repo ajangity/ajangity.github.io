@@ -23,8 +23,9 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Arya Jangity</a>
     <nav class="nav" aria-label="Main">
-      <a href="../work.html" aria-current="page">Work</a>
-      <a href="../about.html">About</a>
+      <a href="../projects.html" aria-current="page">Projects</a>
+      <a href="../education.html">Education</a>
+      <a href="../about.html" class="hide-xs">About</a>
       <a href="../resume.html">Resume</a>
       <a class="nav-cta hide-sm" href="mailto:aryajangity@gmail.com">Email me</a>
     </nav>
@@ -34,7 +35,7 @@
 
 <section class="case-hero">
   <div class="wrap">
-    <a class="crumb" href="../work.html">All work</a>
+    <a class="crumb" href="../projects.html">All projects</a>
     <h1 class="vt-wayfinding">Indoor wayfinding for blind users</h1>
     <p class="lede">An iPhone app that gets blind users to a specific room using only the phone's sensors and the building's floor plan. No beacons, no Wi-Fi infrastructure.</p>
     <dl class="facts"><div><dt>Role</dt><dd>iOS and localization developer</dd></div><div><dt>Where</dt><dd>UCSC Computer Vision Lab</dd></div><div><dt>Stack</dt><dd>Swift, SwiftUI, CoreML, ARKit, Core Motion</dd></div><div><dt>When</dt><dd>Jan 2026 to now</dd></div></dl>
@@ -59,66 +60,73 @@
 <div class="wrap">
   <div class="case-body">
     <aside class="toc" aria-label="On this page">
-      <ol><li><a href="#problem">The problem</a></li><li><a href="#system">How it works</a></li><li><a href="#odometry">Neural odometry on the phone</a></li><li><a href="#filter">The particle filter</a></li><li><a href="#failover">ARKit failover</a></li><li><a href="#start">Starting without a known position</a></li><li><a href="#routing">Routing and guidance</a></li><li><a href="#testing">Testing and replay</a></li><li><a href="#next">What's next</a></li></ol>
+      <ol><li><a href="#context">Context</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#built">What we built</a></li><li><a href="#how">How it works</a></li><li><a href="#why-works">Why it works</a></li><li><a href="#why-matters">Why it matters</a></li><li><a href="#next">What's next</a></li></ol>
       <div class="progress" aria-hidden="true"><span></span></div>
     </aside>
     <article class="prose">
-<h2 id="problem">The problem</h2>
+<h2 id="context">Context</h2>
 
-<p>GPS stops working the moment you walk indoors. Commercial indoor positioning usually needs beacons or Wi-Fi fingerprinting installed in every building, which most buildings will never have. For a blind traveler, that means the last 50 meters, finding a specific room, is still the hardest part.</p>
-<p>The goal of this project is room-level guidance with nothing but an iPhone and the building's floor plan: no installed infrastructure, no camera required in the pocket, and an interface that works fully with VoiceOver.</p>
-<h2 id="system">How it works</h2>
+<p>GPS stops working the moment you walk indoors. Commercial indoor positioning usually needs Bluetooth beacons or Wi-Fi fingerprinting installed and maintained in every building, which most buildings will never have. For a blind traveler, that means the last stretch of a trip, finding one specific room inside a large building, is often the hardest part.</p>
+<p>Prof. Roberto Manduchi's Computer Vision Lab has studied smartphone-based inertial odometry for blind walkers for years. This project turns that research into a working iPhone app. It is a rewrite and extension of Peng Ren's original pf_ios_demo, built with lab teammates, and it adds plane-based localization from the lab's PALMS work.</p>
+<p>The constraint that shapes everything: <strong>no infrastructure</strong>. The app may use only the phone's own sensors and the building's floor plan.</p>
+<h2 id="architecture">Architecture</h2>
 
-<p>The phone's IMU drives a neural inertial odometry model. Its velocity estimates move a cloud of position hypotheses across a rasterized floor plan, and walls prune the impossible ones. ARKit is used when it's reliable, and for calibration.</p>
 <div class="diagram wide"><svg viewBox="0 0 920 300" role="img" aria-label="System diagram: IMU to RoNIN to odometry to particle filter to pose and router, with ARKit, floor plan and PALMS inputs"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14284b"/></marker></defs><rect x="10" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="90.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Phone IMU</text><text x="90.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">accel + gyro, 200 Hz</text><rect x="195" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="275.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">RoNIN (CoreML)</text><text x="275.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">velocity at 25 Hz</text><rect x="380" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="460.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Odometry</text><text x="460.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">map-aligned heading</text><rect x="565" y="30" width="160" height="64" rx="12" fill="#14284b" stroke="#14284b" stroke-width="1.5"/><text x="645.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#e7e4dd">Particle filter</text><text x="645.0" y="74.0" text-anchor="middle" font-size="12.5" fill="rgba(231,228,221,.75)">500 particles</text><rect x="750" y="30" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="830.0" y="54.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Pose estimate</text><text x="830.0" y="74.0" text-anchor="middle" font-size="12.5" fill="#535b6b">mean-shift cluster</text><path d="M170,62.0 L191,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M355,62.0 L376,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M540,62.0 L561,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M725,62.0 L746,62.0" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><rect x="195" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="275.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">ARKit VIO</text><text x="275.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">calibration + failover</text><rect x="380" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="460.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Floor plan</text><text x="460.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">0.5 m occupancy grid</text><rect x="565" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="645.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">PALMS</text><text x="645.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">plane heatmaps, init</text><rect x="750" y="200" width="160" height="64" rx="12" fill="#e7e4dd" stroke="#14284b" stroke-width="1.5"/><text x="830.0" y="224.0" text-anchor="middle" font-size="15" font-weight="700" fill="#14284b">Router</text><text x="830.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#535b6b">graph shortest path</text><path d="M275.0,200 L275.0,160 L420,160 L420,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M480.0,200 L480.0,145 L595,145 L595,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M665.0,200 L665.0,98" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><path d="M830.0,94 L830.0,196" fill="none" stroke="#14284b" stroke-width="1.6" class="flow-line" marker-end="url(#ah)"/><text x="830.0" y="294" text-anchor="middle" font-size="13" fill="#535b6b">turn-by-turn guidance</text></svg></div>
-<h2 id="odometry">Neural odometry on the phone</h2>
+<p>Data flows left to right. The IMU feeds a neural odometry model, its velocity estimates drive a particle filter that lives on the floor plan, and the filter's estimate feeds the router. ARKit, the rasterized floor plan, and PALMS plug into the middle as calibration, constraint, and initialization.</p>
+<h2 id="built">What we built</h2>
 
-<p>RoNIN is a neural network that estimates walking velocity from raw inertial data. The app runs it on-device through CoreML:</p>
+<p>The app (about 10K lines of Swift and SwiftUI) is split into modules with clear responsibilities:</p>
 <ul>
-<li>Accelerometer and gyroscope samples arrive at 200 Hz and are rotated into a gravity-aligned world frame using the device attitude.</li>
-<li>A sliding 1-second window (200 samples by 6 channels) is fed to the model every 8 samples, giving velocity at 25 Hz.</li>
-<li>An LSTM step detector runs alongside it and gates updates so the filter only moves when the user is actually walking.</li>
-<li>The first few steps align the odometry frame to the map frame, and a short calibration walk scales stride length and RoNIN's output against ARKit's measured displacement.</li>
+<li><strong>Data collector</strong>: reads accelerometer, gyroscope, and attitude from Core Motion at 200 Hz and normalizes them into a gravity-aligned frame.</li>
+<li><strong>RoNIN module</strong>: runs a PyTorch-trained inertial odometry network, converted to CoreML, on the phone.</li>
+<li><strong>Step counter</strong>: an LSTM step detector (from the lab's earlier blind-walker work) plus post-processing filters.</li>
+<li><strong>Odometry processor</strong>: turns raw velocity into a path aligned to the map, and handles step-length and scale calibration.</li>
+<li><strong>Particle filter</strong>: 500 particles on a rasterized floor plan, with mean-shift clustering for the estimate.</li>
+<li><strong>ARKit module</strong>: a headless background ARKit session for camera pose, plane detection, and calibration.</li>
+<li><strong>PALMS module</strong>: localization from ARKit-detected walls when the start position is unknown.</li>
+<li><strong>Navigation</strong>: floor plans loaded from the campus map server as JSON, turned into a graph, and routed with GameplayKit.</li>
+<li><strong>Map drawing and debug views</strong>: render particles, heatmaps, detected planes, and the route.</li>
+<li><strong>Testing</strong>: session record and replay to JSON, plus 28 XCTest unit tests.</li>
 </ul>
-<h2 id="filter">The particle filter</h2>
+<p>The user can choose among 5 odometry modes: compass and step counting, RoNIN, ARKit, a calibration mode, and a hybrid of ARKit, RoNIN, and the step counter.</p>
+<h2 id="how">How it works</h2>
 
-<p>Inertial odometry drifts. The floor plan is what keeps it honest:</p>
+<h3>1. Sense</h3>
+<p>Accelerometer and gyroscope samples arrive at 200 Hz. Each sample is rotated into a gravity-aligned world frame using the device's attitude, so the model sees the same motion whether the phone is held flat, upright, or tilted.</p>
+<h3>2. Estimate velocity</h3>
+<p>A sliding 1-second window (200 samples by 6 channels) goes through RoNIN every 8 samples, which gives a walking velocity at 25 Hz. The LSTM step detector gates updates so the position only moves when the user is actually walking.</p>
+<h3>3. Align and calibrate</h3>
+<p>The first few steps are compared with the known starting direction to rotate the odometry frame onto the map. A short calibration walk compares RoNIN's distance and the step count against ARKit's measured displacement, which sets the user's stride length and a RoNIN scale factor.</p>
+<h3>4. Filter on the floor plan</h3>
+<p>The floor plan is rasterized into a 0.5 m occupancy grid with Bresenham's line algorithm. Each of the 500 particles has its own position, heading drift, and stride length. On every update, each particle moves by the measured velocity rotated by its own drift and scaled by its own stride, plus noise. Particles whose motion crosses a wall get zero weight. The survivors are resampled with low-variance resampling, and mean-shift clustering picks the dominant cluster as the user's position.</p>
+<h3>5. Start without a known position</h3>
+<p>If the user doesn't know where they are, PALMS takes the walls ARKit detects during a short scan, finds their two principal orientations, and builds kernels for "certainly empty space" and "wall segment here". Convolving those kernels over the floor plan in 4 rotations gives heatmaps of likely positions, which seed the particles.</p>
+<h3>6. Survive camera dropouts</h3>
+<p>In hybrid mode, ARKit drives the filter while its tracking is stable. After 3 consecutive unstable steps, the app falls back to RoNIN. When ARKit recovers, the session restarts, its heading is re-aligned to the RoNIN track using one step of displacement, and ARKit takes over again.</p>
+<h3>7. Route and guide</h3>
+<p>Floor plan points and paths become a GameplayKit graph. The app computes the shortest path to the chosen room and projects the live estimate onto the route, so guidance always refers to the next segment. Start and destination are picked from a VoiceOver-compatible list.</p>
+<h2 id="why-works">Why it works</h2>
+
 <ul>
-<li>The floor plan is rasterized into a 0.5 m occupancy grid using Bresenham's line algorithm.</li>
-<li>Each of 500 particles carries its own heading drift and stride length, so the filter estimates the user's bias instead of assuming it.</li>
-<li>Any particle whose motion crosses a wall gets zero weight. Survivors are resampled with low-variance resampling.</li>
-<li>Mean-shift clustering picks the dominant cluster as the position estimate, which avoids averaging two clusters into the middle of a wall.</li>
+<li><strong>Walls are certain, odometry is not.</strong> Inertial odometry drifts in heading and scale, and the error grows with every step. Walls never move. A particle that would walk through one is certainly wrong, so the map keeps cutting the error back down.</li>
+<li><strong>The filter learns the user's bias.</strong> Because each particle carries its own heading drift and stride length, the survivors are the ones whose bias matches the real user. The filter estimates the drift instead of assuming it is zero.</li>
+<li><strong>A learned model beats step counting.</strong> RoNIN estimates velocity directly from inertial data and is more robust than counting steps and multiplying by a fixed stride, especially at different walking speeds.</li>
+<li><strong>Clustering handles ambiguity.</strong> Hallways often look alike, so the particle cloud can split into several groups. Mean-shift reports the strongest group instead of an average that could land inside a wall.</li>
+<li><strong>Use the precise sensor when you can.</strong> ARKit's visual-inertial tracking is very accurate when the camera can see. The hybrid mode uses it when it is reliable and falls back without losing track when it isn't.</li>
+<li><strong>Calibration removes per-person error.</strong> Stride and odometry scale differ from person to person. A short calibration walk against ARKit corrects them for each user.</li>
 </ul>
-<p>The animation on the home page is a simplified version of exactly this loop, running in your browser.</p>
-<h2 id="failover">ARKit failover</h2>
+<h2 id="why-matters">Why it matters</h2>
 
-<p>ARKit's visual-inertial tracking is very accurate when the camera can see, and useless when it can't (a phone in a pocket, a dark hallway, a blank wall). The hybrid mode handles that with a small state machine:</p>
-<ul>
-<li>While ARKit is stable, its pose drives the filter.</li>
-<li>After 3 consecutive unstable steps, the app falls back to RoNIN dead reckoning.</li>
-<li>When ARKit recovers, the session restarts and its heading is re-aligned to the RoNIN track before it takes over again.</li>
-</ul>
-<h2 id="start">Starting without a known position</h2>
-
-<p>Asking a blind user to mark where they're standing on a map doesn't work. With PALMS, the app instead uses vertical planes (walls) detected by ARKit during a short scan, builds free-space kernels from them, and convolves those over the floor plan in 4 rotations. The resulting heatmaps seed the particle filter, so it can localize from scratch.</p>
-<h2 id="routing">Routing and guidance</h2>
-
-<p>Floor plans load from the campus map server as JSON (building list, then floor plan per building) and become a node-and-edge graph. GameplayKit computes the shortest path, and the live estimate is projected onto the route so guidance always refers to the next segment. Start and destination are picked from a VoiceOver-compatible list.</p>
-<h2 id="testing">Testing and replay</h2>
-
-<ul>
-<li>Every session can be recorded to JSON (RoNIN and ARKit tracks, time intervals, detected planes) and replayed through the filter offline, so a bug seen in a hallway can be reproduced at a desk.</li>
-<li>28 XCTest unit tests cover RoNIN inference, step counting, data collection, and the odometry processor.</li>
-<li>Debug views draw the particles, PALMS heatmaps, detected planes, and the planned route on the map.</li>
-</ul>
+<p>Independent travel inside unfamiliar buildings is one of the most common barriers blind people describe, and the usual fixes depend on infrastructure that most buildings don't have. An approach that needs only a phone people already carry, plus a floor plan that already exists, could work in any building on day one.</p>
+<p>The same techniques (neural inertial odometry, map-constrained particle filtering, failover between sensors) are the core of localization for robots, drones, and AR devices in GPS-denied spaces.</p>
 <h2 id="next">What's next</h2>
 
 <ul>
 <li>Filter the destination list to entrance nodes (doors, elevators, stairs) and store entrance angles for better handoff into rooms.</li>
-<li>Run accuracy studies with ground-truth walks in each building and publish error statistics here.</li>
-<li>Field tests with blind participants, and audio guidance tuned from their feedback.</li>
+<li>Run ground-truth accuracy studies in each building and publish the error statistics here.</li>
+<li>Field tests with blind participants, with audio guidance tuned from their feedback.</li>
 </ul>
-<p class="note">This is a team project in Prof. Manduchi's lab. The app is a rewrite and extension of Peng Ren's original pf_ios_demo, and lab collaborators contributed modules including PALMS and navigation.</p>
+<p class="note">Team project in Prof. Manduchi's lab. The app rewrites and extends Peng Ren's original pf_ios_demo, and lab collaborators contributed modules including PALMS and navigation.</p>
 
       <a class="next-case" href="tactile-maps.html"><span>Next project</span><strong>Tactile map interaction analysis</strong></a>
     </article>
@@ -133,6 +141,7 @@
       <div class="foot-links">
         <a href="https://github.com/ajangity">GitHub</a>
         <a href="https://www.linkedin.com/in/aryajangity">LinkedIn</a>
+        <a href="../about.html">About</a>
         <a href="../resume.html">Resume</a>
       </div>
     </div>

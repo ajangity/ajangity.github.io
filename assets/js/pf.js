@@ -86,6 +86,7 @@
       spread: fig.querySelector("[data-hud=spread]"),
       mode: fig.querySelector("[data-hud=mode]"),
     };
+    const passive = stage.hasAttribute("data-passive");
     const N = window.innerWidth < 640 ? 320 : 500;
 
     let dpr = 1, scale = 1, ox = 0, oy = 0;
@@ -306,7 +307,7 @@
       const y = ((e.clientY - r.top) * dpr - oy) / scale;
       return { x, y };
     }
-    stage.addEventListener("pointermove", (e) => {
+    if (!passive) stage.addEventListener("pointermove", (e) => {
       const p = toLogical(e);
       if (inside(p.x, p.y)) { pointer = p; lastPointerT = performance.now(); }
     });
