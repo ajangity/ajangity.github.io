@@ -53,3 +53,8 @@
     window.addEventListener("scroll", update, { passive: true }); update();
   }
 })();
+
+// Show the clean URL (ajangity.github.io/) if someone lands on /index.html
+if (location.pathname.endsWith("/index.html")) {
+  history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
+}
