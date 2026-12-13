@@ -144,30 +144,101 @@
       px.set(nx); py.set(ny); drift.set(nd); stride.set(ns); alive.fill(1);
     }
 
+    // ---- path planning: BFS over a coarse free-space grid with wall clearance
+    const CELL = 10, GW = Math.ceil(W / CELL), GH = Math.ceil(H / CELL), CLEAR = 20;
+    function segDist(x, y, w) {
+      const dx = w[2] - w[0], dy = w[3] - w[1];
+      const t = Math.max(0, Math.min(1, ((x - w[0]) * dx + (y - w[1]) * dy) / (dx * dx + dy * dy)));
+      return Math.hypot(x - (w[0] + t * dx), y - (w[1] + t * dy));
+    }
+    const free = new Uint8Array(GW * GH);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const x = i * CELL + CELL / 2, y = j * CELL + CELL / 2;
+      if (!inside(x, y)) continue;
+      let ok = 1;
+      for (const w of walls) if (segDist(x, y, w) < CLEAR) { ok = 0; break; }
+      free[j * GW + i] = ok;
+    }
+    const cellOf = (x, y) => [Math.max(0, Math.min(GW - 1, Math.floor(x / CELL))), Math.max(0, Math.min(GH - 1, Math.floor(y / CELL)))];
+    const center = (c) => [(c % GW) * CELL + CELL / 2, Math.floor(c / GW) * CELL + CELL / 2];
+    function nearestFree(x, y) {
+      const [ci, cj] = cellOf(x, y);
+      for (let r = 0; r < 12; r++) {
+        let best = -1, bd = 1e9;
+        for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) {
+          if (i < 0 || j < 0 || i >= GW || j >= GH || !free[j * GW + i]) continue;
+          const [cx, cy] = center(j * GW + i);
+          const d = Math.hypot(cx - x, cy - y);
+          if (d < bd && !blocked(x, y, cx, cy)) { bd = d; best = j * GW + i; }
+        }
+        if (best >= 0) return best;
+      }
+      return -1;
+    }
+    const prev = new Int32Array(GW * GH);
+    function plan(from, to) {
+      prev.fill(-2); prev[from] = -1;
+      const q = [from]; let h = 0;
+      const nb = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+      while (h < q.length) {
+        const c = q[h++]; if (c === to) break;
+        const ci = c % GW, cj = Math.floor(c / GW);
+        for (const [di, dj] of nb) {
+          const i = ci + di, j = cj + dj;
+          if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+          const n = j * GW + i;
+          if (!free[n] || prev[n] !== -2) continue;
+          if (di && dj && (!free[cj * GW + i] || !free[j * GW + ci])) continue; // no corner cutting
+          prev[n] = c; q.push(n);
+        }
+      }
+      if (prev[to] === -2) return null;
+      const path = []; for (let c = to; c !== -1; c = prev[c]) path.push(center(c));
+      return path.reverse();
+    }
+    // a straight move is safe if it stays CLEAR-ish away from every wall
+    function clearLine(x0, y0, x1, y1) {
+      const n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 6);
+      for (let k = 0; k <= n; k++) {
+        const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n;
+        const [i, j] = cellOf(x, y);
+        if (!free[j * GW + i]) return false;
+      }
+      return !blocked(x0, y0, x1, y1);
+    }
+    let path = null, pathGoal = -1;
+
     function moveWalker() {
       const now = performance.now();
-      let tx, ty, speed = 2.3;
+      let gx, gy, speed = 2.3;
       if (pointer && now - lastPointerT < 2500) {
-        tx = pointer.x; ty = pointer.y; speed = 3.2;
+        gx = pointer.x; gy = pointer.y; speed = 3.2;
       } else {
         if (pointer) { // pointer left: rejoin the route at the nearest waypoint
           let best = 0, bd = 1e9;
-          route.forEach(([x, y], i) => { const d = Math.hypot(x - walker.x, y - walker.y); if (d < bd && !blocked(walker.x, walker.y, x, y)) { bd = d; best = i; } });
+          route.forEach(([x, y], i) => { const d = Math.hypot(x - walker.x, y - walker.y); if (d < bd) { bd = d; best = i; } });
           seg = best; pointer = null;
         }
-        [tx, ty] = route[seg];
-        if (Math.hypot(tx - walker.x, ty - walker.y) < 3) { seg = (seg + 1) % route.length; [tx, ty] = route[seg]; }
+        [gx, gy] = route[seg];
+        if (Math.hypot(gx - walker.x, gy - walker.y) < 4) { seg = (seg + 1) % route.length; [gx, gy] = route[seg]; }
       }
+      const goal = nearestFree(gx, gy);
+      if (goal < 0) return [0, 0];
+      if (goal !== pathGoal || !path) {
+        const start = nearestFree(walker.x, walker.y);
+        path = start < 0 ? null : plan(start, goal);
+        pathGoal = goal;
+        if (!path) return [0, 0];
+      }
+      // pure-pursuit: aim at the farthest path point we can walk to in a straight, clear line
+      while (path.length > 1 && clearLine(walker.x, walker.y, path[1][0], path[1][1])) path.shift();
+      let [tx, ty] = path[0];
+      if (path.length === 1 && clearLine(walker.x, walker.y, gx, gy)) { tx = gx; ty = gy; }
       const dx = tx - walker.x, dy = ty - walker.y, d = Math.hypot(dx, dy);
-      if (d < 0.5) return [0, 0];
+      if (d < 0.5) { if (path.length > 1) path.shift(); return [0, 0]; }
       const k = Math.min(speed, d) / d;
-      let mx = dx * k, my = dy * k;
-      // slide along walls instead of passing through them
-      if (blocked(walker.x, walker.y, walker.x + mx, walker.y + my)) {
-        if (!blocked(walker.x, walker.y, walker.x + mx, walker.y)) my = 0;
-        else if (!blocked(walker.x, walker.y, walker.x, walker.y + my)) mx = 0;
-        else return [0, 0];
-      }
+      const mx = dx * k, my = dy * k;
+      if (blocked(walker.x, walker.y, walker.x + mx, walker.y + my)) { path = null; return [0, 0]; }
       walker.x += mx; walker.y += my;
       trail.push([walker.x, walker.y]);
       if (trail.length > 140) trail.shift();
