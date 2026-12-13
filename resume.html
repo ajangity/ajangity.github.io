@@ -41,7 +41,7 @@
 </section>
 <section class="section" style="padding-top:1rem">
   <div class="wrap">
-    <div class="ptabs ptabs-grid" role="tablist" aria-label="Resume tracks"><button role="tab" class="ptab" id="tab-autonomy" aria-controls="panel-autonomy" aria-selected="true" tabindex="0">Autonomy / Robotics</button><button role="tab" class="ptab" id="tab-cv-ml" aria-controls="panel-cv-ml" aria-selected="false" tabindex="-1">CV / ML</button><button role="tab" class="ptab" id="tab-physical-ai" aria-controls="panel-physical-ai" aria-selected="false" tabindex="-1">Physical AI / ML</button><button role="tab" class="ptab" id="tab-embedded" aria-controls="panel-embedded" aria-selected="false" tabindex="-1">Embedded</button><button role="tab" class="ptab" id="tab-robotics-swe" aria-controls="panel-robotics-swe" aria-selected="false" tabindex="-1">Robotics SWE</button><button role="tab" class="ptab" id="tab-swe" aria-controls="panel-swe" aria-selected="false" tabindex="-1">SWE</button><span class="ptab-ink" aria-hidden="true"></span></div>
+    <div class="ptabs ptabs-grid" role="tablist" aria-label="Resume tracks"><button role="tab" class="ptab" id="tab-autonomy" aria-controls="panel-autonomy" aria-selected="true" tabindex="0">Autonomy / Robotics</button><button role="tab" class="ptab" id="tab-cv-ml" aria-controls="panel-cv-ml" aria-selected="false" tabindex="-1">CV / ML</button><button role="tab" class="ptab" id="tab-physical-ai" aria-controls="panel-physical-ai" aria-selected="false" tabindex="-1">Physical AI / ML</button><button role="tab" class="ptab" id="tab-robotics-swe" aria-controls="panel-robotics-swe" aria-selected="false" tabindex="-1">Robotics SWE</button><span class="ptab-ink" aria-hidden="true"></span></div>
     <section role="tabpanel" class="ppanel rpanel" id="panel-autonomy" aria-labelledby="tab-autonomy">
   <div class="rpanel-head"><h2>Autonomy and robotics</h2><a class="btn solid" href="assets/resume/Arya_Jangity_Autonomy.pdf">Download PDF</a></div>
   <h3 class="rgroup">Projects</h3>
@@ -116,32 +116,6 @@
   <p class="rentry-sub">FIRST Robotics Team 670, Cupertino, CA</p>
   <ul><li>Competed in 6 FIRST Robotics regionals, achieving 1 regional win, multiple team awards, and qualification to the 2024 World Championship by designing and building competition robots through leading a 30+ member team</li><li>Managed fabrication and designed intake and indexer mechanisms with CAD and rapid prototyping, leading design reviews and subsystem integration that improved cycle efficiency by ~60% at 98% reliability in competition</li></ul>
 </article>
-</section><section role="tabpanel" class="ppanel rpanel" id="panel-embedded" aria-labelledby="tab-embedded" hidden>
-  <div class="rpanel-head"><h2>Embedded hardware and software</h2><a class="btn solid" href="assets/resume/Arya_Jangity_Embedded.pdf">Download PDF</a></div>
-  <h3 class="rgroup">Projects</h3>
-  <article class="rentry">
-  <div class="rentry-head"><h4>Indoor Wayfinding App for Blind Users</h4><span class="when">Jan. 2026 – Present</span></div>
-  <p class="rentry-sub">Swift, Core Motion, CoreML, ARKit</p>
-  <ul><li>Built a real-time sensor pipeline for a blind-user navigation aid with Prof. Manduchi's Computer Vision Lab, sampling the IMU at a fixed 200 Hz and buffering 1 s sliding windows for on-device neural odometry at 25 Hz</li><li>Rotated raw accelerometer and gyroscope samples into a gravity-aligned world frame and auto-calibrated per-user step length and odometry scale against ARKit displacement</li><li>Kept tracking alive through camera dropouts with a sensor-health state machine that fails over from ARKit to IMU dead reckoning after 3 unstable steps, validated with 28 XCTest unit tests and JSON session replay</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>BananaPuck Wearable Fall Detector</h4><span class="when">Nov. 2025 – Present</span></div>
-  <p class="rentry-sub">IMU, ECG, Temperature, GPS, Flask, React</p>
-  <ul><li>Led a BananaBots team building a wearable that samples IMU, heart-rate (ECG), temperature, and GPS sensors and transmits readings wirelessly for fall detection</li><li>Built the receiving Flask backend and a React caregiver dashboard that charts live vitals (Chart.js) and maps the wearer's location (Leaflet)</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>Tactile Map Interaction Analysis</h4><span class="when">Aug. 2026 – Present</span></div>
-  <p class="rentry-sub">Python, OpenCV, MediaPipe</p>
-  <ul><li>Automated analysis of 178 study videos (487K frames) with a CV pipeline that tracks the map in 72 of 75 frames on a labeled benchmark of 75 map-visible frames</li><li>Built a crash-isolated batch runner with automatic QC that passes 89.9% of runs and flags the rest for review</li></ul>
-</article>
-  <h3 class="rgroup">Experience</h3>
-  <article class="rentry">
-  <div class="rentry-head"><h4>Founder &amp; President</h4><span class="when">Nov. 2025 – Present</span></div>
-  <p class="rentry-sub">BananaBots, UC Santa Cruz, Santa Cruz, CA</p>
-  <ul><li>Founded and lead a ~20-member assistive-tech team running 7 projects: mechanical aids for K-12 PE students with motor impairments, prosthetics, IMU-based navigation, CV and VLMs, accessible gaming, and tactile maps</li><li>Built a selective onboarding process to recruit dedicated, committed undergraduates passionate about our cause</li><li>Built ties with professors, labs, non-profits, local education departments, and startups, creating a pipeline that gives students meaningful projects deployed to communities that need them</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>Mechanical Executive Lead</h4><span class="when">Aug. 2021 – May 2025</span></div>
-  <p class="rentry-sub">FIRST Robotics Team 670, Cupertino, CA</p>
-  <ul><li>Competed in 6 FIRST Robotics regionals, achieving 1 regional win, multiple team awards, and qualification to the 2024 World Championship by designing and building competition robots through leading a 30+ member team</li><li>Managed fabrication and designed intake and indexer mechanisms with CAD and rapid prototyping, leading design reviews and subsystem integration that improved cycle efficiency by ~60% at 98% reliability in competition</li></ul>
-</article>
 </section><section role="tabpanel" class="ppanel rpanel" id="panel-robotics-swe" aria-labelledby="tab-robotics-swe" hidden>
   <div class="rpanel-head"><h2>Robotics software engineering</h2><a class="btn solid" href="assets/resume/Arya_Jangity_Infra_Tooling.pdf">Download PDF</a></div>
   <h3 class="rgroup">Projects</h3>
@@ -159,32 +133,6 @@
   <div class="rentry-head"><h4>Founder &amp; President</h4><span class="when">Nov. 2025 – Present</span></div>
   <p class="rentry-sub">BananaBots, UC Santa Cruz, Santa Cruz, CA</p>
   <ul><li>Founded and lead a ~20-member assistive-tech team running 7 projects: tactile map data automation, indoor and IMU-based navigation, particle filters, CV and VLMs, prosthetics, K-12 PE aids, and accessible gaming</li><li>Built a selective onboarding process to recruit dedicated, committed undergraduates passionate about our cause</li><li>Built ties with professors, labs, non-profits, local education departments, and startups, creating a pipeline that gives students meaningful projects deployed to communities that need them</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>Mechanical Executive Lead</h4><span class="when">Aug. 2021 – May 2025</span></div>
-  <p class="rentry-sub">FIRST Robotics Team 670, Cupertino, CA</p>
-  <ul><li>Competed in 6 FIRST Robotics regionals, achieving 1 regional win, multiple team awards, and qualification to the 2024 World Championship by designing and building competition robots through leading a 30+ member team</li><li>Managed fabrication and designed intake and indexer mechanisms with CAD and rapid prototyping, leading design reviews and subsystem integration that improved cycle efficiency by ~60% at 98% reliability in competition</li></ul>
-</article>
-</section><section role="tabpanel" class="ppanel rpanel" id="panel-swe" aria-labelledby="tab-swe" hidden>
-  <div class="rpanel-head"><h2>Software engineering</h2><a class="btn solid" href="assets/resume/Arya_Jangity_Software.pdf">Download PDF</a></div>
-  <h3 class="rgroup">Projects</h3>
-  <article class="rentry">
-  <div class="rentry-head"><h4>Indoor Wayfinding App for Blind Users</h4><span class="when">Jan. 2026 – Present</span></div>
-  <p class="rentry-sub">Swift, SwiftUI, CoreML, ARKit</p>
-  <ul><li>Rewrote a legacy research prototype into a modular Swift/SwiftUI app (~10K lines) with lab teammates in Prof. Manduchi's CV Lab, splitting odometry, localization, step counting, rendering, and navigation into clear modules</li><li>Built a REST client that loads building and floor plan JSON from the campus map server, and a graph router that computes shortest paths and snaps the user's live position onto the route</li><li>Designed a 5-mode odometry system with a failover state machine that switches from ARKit to neural inertial odometry after 3 unstable steps and back once ARKit recovers</li><li>Added a JSON session record/replay mode for deterministic offline debugging and 28 XCTest unit tests across odometry, step counting, data collection, and ML inference modules</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>Tactile Map Interaction Analysis</h4><span class="when">Aug. 2026 – Present</span></div>
-  <p class="rentry-sub">Python, OpenCV, MediaPipe, Google Apps Script</p>
-  <ul><li>Built a ~6.8K-line Python system that turns study videos into analytics, processing all 178 sessions (487K frames) end to end with no per-map tuning</li><li>Wrote a crash-isolated batch runner (one subprocess per session) with automatic QC; 89.9% of runs pass, and the rest are flagged for a human-in-the-loop correction tool</li><li>Raised accuracy from 47 to 72 of 75 frames by gating every tracker change on a labeled benchmark of 75 map-visible frames, and exported results to CSV/JSON with an Apps Script importer for Sheets</li></ul>
-</article><article class="rentry">
-  <div class="rentry-head"><h4>BananaPuck Wearable Fall Detector</h4><span class="when">Nov. 2025 – Present</span></div>
-  <p class="rentry-sub">Python, Flask, React, Chart.js, Leaflet</p>
-  <ul><li>Built a Flask backend that ingests a wearable's IMU, heart-rate, temperature, and GPS data, and a React caregiver dashboard with live vitals charts and a location map</li></ul>
-</article>
-  <h3 class="rgroup">Experience</h3>
-  <article class="rentry">
-  <div class="rentry-head"><h4>Founder &amp; President</h4><span class="when">Nov. 2025 – Present</span></div>
-  <p class="rentry-sub">BananaBots, UC Santa Cruz, Santa Cruz, CA</p>
-  <ul><li>Founded and lead a ~20-member assistive-tech team running 7 projects: video game accessibility software, indoor and IMU-based navigation, CV and VLMs, tactile map automation, prosthetics, and K-12 PE aids</li><li>Built a selective onboarding process to recruit dedicated, committed undergraduates passionate about our cause</li><li>Built ties with professors, labs, non-profits, local education departments, and startups, creating a pipeline that gives students meaningful projects deployed to communities that need them</li></ul>
 </article><article class="rentry">
   <div class="rentry-head"><h4>Mechanical Executive Lead</h4><span class="when">Aug. 2021 – May 2025</span></div>
   <p class="rentry-sub">FIRST Robotics Team 670, Cupertino, CA</p>
