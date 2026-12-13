@@ -617,3 +617,23 @@ tr.best td { font-weight: 700; }
 .proj span { display: block; font-size: var(--s-1); line-height: 1.45; color: #26334d; }
 a.proj:hover { background: var(--navy); transform: translateY(-3px); text-decoration: none; }
 a.proj:hover b, a.proj:hover span { color: var(--paper); }
+
+/* ---------- resume tracks ---------- */
+.rpanel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.rpanel-head h2 { margin: 0; }
+.rgroup { margin: 2.2rem 0 0.4rem; padding-bottom: 0.5rem; border-bottom: 1.5px solid var(--navy); font-size: var(--s1); }
+.rentry { padding: 1.1rem 0; border-bottom: 1px solid var(--line-strong); }
+.rentry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.rentry-head h4 { margin: 0; font-size: var(--s0); letter-spacing: -0.01em; }
+.rentry .when { color: var(--slate); font-size: var(--s-1); white-space: nowrap; }
+.rentry-sub { margin: 0.15rem 0 0.6rem; color: var(--slate); font-size: var(--s-1); }
+.rentry-sub em { font-style: normal; }
+.rentry ul { margin: 0; padding-left: 1.1rem; max-width: 72ch; }
+.rentry li { margin: 0.35rem 0; line-height: 1.55; }
+.rentry li::marker { color: var(--navy); }
+@media (max-width: 720px) {
+  .ptabs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; border-bottom: 0; overflow: visible; }
+  .ptabs-grid .ptab { border: 1.5px solid var(--line-strong); border-radius: 999px; text-align: center; padding: 0.55rem 0.5rem; }
+  .ptabs-grid .ptab[aria-selected="true"] { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+  .ptabs-grid .ptab-ink { display: none; }
+}
